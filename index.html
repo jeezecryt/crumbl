@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6cbd8">
+  <title>Crumbl Cookies | Gift Card Offer Information</title>
+  <meta name="description" content="An unofficial Crumbl-inspired gift card information page concept.">
+  <style>
+    :root {
+      --pink: #f4c5d3;
+      --pink-dark: #e9a9bf;
+      --cream: #fffaf4;
+      --ink: #242020;
+      --muted: #746c6c;
+      --line: #eadfe0;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { min-height: 100vh; }
+    .page-width { width: min(100% - 40px, 780px); margin: 0 auto; }
+    .page { width: 100%; max-width: 860px; margin: 26px auto 42px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+    header { background: var(--pink); }
+    .header-inner {
+      min-height: 58px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .cookie-mark {
+      width: 29px; height: 29px; border-radius: 50%;
+      background: #b97c55; border: 3px solid #8f5b3e; position: relative;
+      box-shadow: inset -3px -3px 0 #9e6847;
+    }
+    .cookie-mark::before {
+      content: ""; position: absolute; width: 5px; height: 5px;
+      background: #49352b; border-radius: 50%; top: 5px; left: 6px;
+      box-shadow: 9px 5px #49352b, 3px 13px #49352b, 14px 14px #49352b;
+    }
+    .brand-name { font-size: 20px; letter-spacing: -.5px; }
+    .unofficial { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:8px 17px; border-radius:40px; background:#242020; color:#fff; font-size:12px; font-weight:900; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; }
+    .unofficial::before { content:""; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#67d391; }
+    main { padding-bottom: 38px; }
+    .offer { padding-top: 42px; text-align: center; }
+    .gift-card {
+      width: 100%; max-width: 650px; min-height: 300px; margin: 0 auto 34px;
+      border-radius: 22px; padding: 28px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: #292020;
+      background: linear-gradient(135deg, #f6cbd8, #fff0e7 62%, #eeb7c8);
+      box-shadow: 0 18px 34px #9e6c7026; border: 1px solid #e7b6c4;
+      position: relative; overflow: hidden;
+    }
+    .gift-card::before, .gift-card::after {
+      content: ""; position: absolute; border: 1px solid #fff9;
+      width: 180px; height: 180px; border-radius: 50%;
+    }
+    .gift-card::before { left: -85px; top: -85px; }
+    .gift-card::after { right: -90px; bottom: -100px; }
+    .gift-card .small { max-width:100%; font-size:clamp(16px, 3vw, 23px); font-weight:900; letter-spacing:2px; text-align:center; }
+    .gift-card strong { font-size:clamp(64px, 12vw, 96px); line-height:1.05; margin:16px 0; }
+    .gift-card .cookie-line { font-size:15px; font-weight:800; letter-spacing:2px; }
+    h1 { font-size: clamp(27px, 5vw, 38px); line-height: 1.12; margin: 0 0 14px; }
+    h1 span { color: #b45f7b; }
+    .intro {
+      max-width: 590px; margin: 0 auto 22px; color: var(--muted);
+      font-size: 16px; line-height: 1.65;
+    }
+    .button {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; min-height: 58px; padding: 14px 18px;
+      border-radius: 40px; background: #242020; color: white;
+      font-weight: 900; font-size: 15px; letter-spacing: .35px;
+      box-shadow: 0 7px 16px #24202024;
+    }
+    .button:hover { background: #493c3f; }
+    .terms { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .notice {
+      margin: 28px auto 0; padding: 15px 17px; text-align: left;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      color: var(--muted); font-size: 12px; line-height: 1.6;
+    }
+    .steps { padding: 48px 0 42px; }
+    .eyebrow { color: #ad5c78; font-size: 11px; font-weight: 900; letter-spacing: 2px; margin: 0 0 9px; }
+    h2 { font-size: 24px; margin: 0 0 22px; }
+    .steps-list { display: grid; gap: 13px; padding: 0; margin: 0; list-style: none; }
+    .steps-list li {
+      display: grid; grid-template-columns: 38px 1fr; gap: 13px; align-items: center;
+    }
+    .number {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--pink); font-weight: 900;
+    }
+    .step-copy {
+      min-height: 65px; padding: 14px 16px; display: flex; align-items: center;
+      border: 1px solid var(--line); border-radius: 11px; background: #fff;
+      color: #494242; font-size: 14px; line-height: 1.5;
+    }
+    .info-section { background: #f8edf0; padding: 27px 0 32px; }
+    .info-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px; line-height: 1.6;
+    }
+    .info-card h2 { font-size: 19px; margin-bottom: 8px; }
+    .info-card p { color: var(--muted); font-size: 14px; margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 30px; }
+    .footer-brand { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; }
+    .footer-brand strong { font-size: 17px; }
+    footer p { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 7px 0; }
+    .floating-link {
+      position: fixed; right: 17px; bottom: 18px; width: 48px; height: 48px;
+      border-radius: 50%; display: grid; place-items: center;
+      background: #242020; color: white; box-shadow: 0 5px 15px #0003;
+      font-size: 22px;
+    }
+    @media (min-width: 600px) {
+      .header-inner { min-height: 66px; }
+      .brand-name { font-size: 23px; }
+      .offer { padding-top: 42px; }
+      .gift-card { min-height: 300px; margin-bottom: 38px; }
+      .intro { font-size: 18px; }
+      .button { min-height: 64px; font-size: 17px; }
+      .steps { padding-top: 55px; }
+      .steps-list li { grid-template-columns: 45px 1fr; gap: 17px; }
+      .number { width: 45px; height: 45px; }
+      .step-copy { min-height: 75px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="page-width header-inner">
+        <div class="brand" aria-label="Unofficial cookie-themed concept">
+          <span class="cookie-mark" aria-hidden="true"></span>
+          <span class="brand-name">Crumbl Cookies</span>
+        </div>
+        <a class="unofficial" href="https://linkthem.net/?offer_id=1176&amp;aff_id=4423" target="_blank" rel="sponsored noopener noreferrer">LIVE OFFER</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-width offer">
+        <div class="gift-card" role="img" aria-label="Decorative pink and cream one hundred dollar gift card concept">
+          <span class="small">CRUMBL COOKIE GIFT CARD</span>
+          <strong>$100</strong>
+        </div>
+
+
+        <a class="button" href="https://linkthem.net/?offer_id=1176&amp;aff_id=4423" target="_blank" rel="sponsored noopener noreferrer">
+          CLAIM MY $100 GIFT CARD <span aria-hidden="true">→</span>
+        </a>
+        <p class="terms">Complete a few partner deals to check eligibility for a discount code by email.</p>
+      </section>
+
+      <section class="page-width steps">
+        <p class="eyebrow">5 SIMPLE STEPS</p>
+        <h2>How it works</h2>
+        <ol class="steps-list">
+          <li><span class="number">1</span><div class="step-copy">Tap the claim button above to open the partner offer page.</div></li>
+          <li><span class="number">2</span><div class="step-copy">Complete a few simple partner offers to check whether you qualify for the gift card.</div></li>
+          <li><span class="number">3</span><div class="step-copy">Enter your email to receive any eligible Crumbl Cookies gift card or discount code.</div></li>
+        </ol>
+      </section>
+
+      <section class="info-section">
+        <div class="page-width info-card">
+          <h2>About this page</h2>
+          <p><strong>IMPORTANT:</strong> Complete a few partner offers to check eligibility for a discount code by email. Offer requirements, availability, and reward delivery are determined by the third-party provider; a reward is not guaranteed. This is an independent promotional page and is not affiliated with or endorsed by Crumbl Cookies.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="page-width">
+        <div class="footer-brand">
+          <span class="cookie-mark" aria-hidden="true"></span>
+          <strong>Crumbl Cookies</strong>
+        </div>
+        <p>Independent promotional page. Not sponsored by, endorsed by, or affiliated with Crumbl Cookies.</p>
+        <p>Partner offers are provided by third parties. Eligibility, terms, and reward delivery vary; a reward is not guaranteed.</p>
+      </div>
+    </footer>
+    <a class="floating-link" href="https://linkthem.net/?offer_id=1176&amp;aff_id=4423" target="_blank" rel="noopener noreferrer" aria-label="Visit Crumbl's official website">→</a>
+  </div>
+</body>
+</html>
